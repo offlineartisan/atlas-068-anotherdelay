@@ -1,10 +1,16 @@
 # atlas-068-anotherdelay
 
-Tape delay with flutter, wow, saturation & reverb
+**Loose capstan** · Add capstan wobble and saturation to repeats.
+
+![Atlas 068 Loose capstan CLAP editor with Flutter, Wow, Regen and Blend controls](docs/screenshot.png)
+
+[More in Delay and echo](https://github.com/offlineartisan/gedk-atlas#delay-and-echo) · [Browse all 150 plugins](https://github.com/offlineartisan/gedk-atlas)
 
 ## Background
 
 Built from [dllim/anotherdelay](https://github.com/dllim/anotherdelay) (MIT) as a real-time stereo CLAP plugin (Audio Effect) with an embedded software-rendered Arcade Phosphor UI, ported to pure Rust DSP using [GEDK](https://github.com/offlineartisan/gedk).
+
+Upstream project description — Tape delay with flutter, wow, saturation & reverb
 
 ## Download (Linux & macOS CLAP)
 
