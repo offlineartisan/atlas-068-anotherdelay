@@ -2,13 +2,13 @@
 
 **Loose capstan** · Add capstan wobble and saturation to repeats.
 
-![Atlas 068 Loose capstan CLAP editor with Flutter, Wow, Regen and Blend controls](docs/screenshot.png)
+![Atlas 068 Loose capstan Nixie Lab CLAP editor with Flutter, Wow, Regen and Blend controls](docs/screenshot.png)
 
 [More in Delay and echo](https://github.com/offlineartisan/gedk-atlas#delay-and-echo) · [Browse all 150 plugins](https://github.com/offlineartisan/gedk-atlas)
 
 ## Background
 
-Built from [dllim/anotherdelay](https://github.com/dllim/anotherdelay) (MIT) as a real-time stereo CLAP plugin (Audio Effect) with an embedded software-rendered Arcade Phosphor UI, ported to pure Rust DSP using [GEDK](https://github.com/offlineartisan/gedk).
+Built from [dllim/anotherdelay](https://github.com/dllim/anotherdelay) (MIT) as a real-time stereo CLAP plugin (Audio Effect) with an embedded software-rendered Nixie Lab UI, ported to pure Rust DSP using [GEDK](https://github.com/offlineartisan/gedk).
 
 Upstream project description — Tape delay with flutter, wow, saturation & reverb
 
@@ -19,16 +19,20 @@ Prebuilt CLAP binaries are published on the [Releases](https://github.com/offlin
 - **Linux (`x86_64`)**: `atlas-068-anotherdelay-linux-x86_64.clap.tar.gz` — extract `atlas-068-anotherdelay.clap` to `~/.clap/`
 - **macOS (`arm64`)**: `atlas-068-anotherdelay-macos-arm64.clap.tar.gz` — extract `atlas-068-anotherdelay.clap` bundle to `~/Library/Audio/Plug-Ins/CLAP/`
 
+## Editor
+
+The **Nixie Lab** panel uses GEDK’s native controls. Drag vertically to adjust a macro, hold Shift for finer changes, scroll to step, or right-click to restore its default.
+
 ## Build from Source
 
-Requires Rust (edition 2024) and [GEDK](https://github.com/offlineartisan/gedk):
+Use Rust 1.95+ and the [Atlas build kit](https://github.com/offlineartisan/gedk-atlas/tree/6544bfecb5038a3be0ee7e4e5ea670ba800785c5/build-kit) for the matching GEDK controls, DSP and fonts. From this checkout, run
 
 ```bash
-ATLAS_DEVICE_ID=68 cargo build --release --no-default-features --features clap
+git clone --depth 1 https://github.com/offlineartisan/gedk-atlas.git ../gedk-atlas
+bash ../gedk-atlas/build-kit/build.sh .
 ```
 
-On Linux, copy `target/release/libatlas_068_anotherdelay.so` to `atlas-068-anotherdelay.clap`.
-On macOS, package `target/release/libatlas_068_anotherdelay.dylib` into `atlas-068-anotherdelay.clap/Contents/MacOS/atlas-068-anotherdelay`.
+The native CLAP file or Apple Silicon bundle is written to `dist/`. Mac builds are ad hoc signed.
 
 ## Built With
 
